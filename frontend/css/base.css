@@ -1,0 +1,87 @@
+:root {
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--background);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --background: #11100f;
+  --page-texture: url('../assets/page-paper-dark.jpg');
+  --surface: #191514;
+  --surface-raised: #211a18;
+  --surface-soft: #30201d;
+  --accent-red: #f1262f;
+  --accent-yellow: #ffe02b;
+  --accent-magenta: #db368d;
+  --shadow-raised:
+    0 8px 19px #0008, 0 1px 0 #ffe02b16, inset 0 1px 0 #ffffff10, inset 0 -2px 5px #0005;
+  --shadow-raised-hover:
+    0 12px 25px #0009, 0 1px 3px #f1262f55, inset 0 1px 0 #ffffff14, inset 0 -2px 5px #0005;
+  --shadow-control: 0 4px 9px #0005, inset 0 1px 0 #ffffff12, inset 0 -2px 4px #0005;
+  --ink: #eee4d1;
+  --muted: #aa9f8d;
+  --gold: var(--accent-yellow);
+  --gold-bright: var(--accent-yellow);
+  --wine: var(--accent-red);
+  --wine-bright: #ff4349;
+  --display: 'Yeseva One', 'Jacquarda Bastarda 9', Georgia, serif;
+  --editorial: 'Redaction 35', 'Cormorant Garamond', Georgia, serif;
+  --body: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+body {
+  min-width: 320px;
+  margin: 0;
+  background-color: var(--background);
+  background-image: var(--page-texture);
+  background-position: center top;
+  background-repeat: repeat;
+  background-size: 720px 720px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+::selection {
+  background: var(--accent-red);
+  color: var(--accent-yellow);
+}
+:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #ffe02b99,
+    0 0 14px #f1262f66;
+}
+.shell {
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font: 600 13px/1.3 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.muted {
+  color: var(--muted);
+}

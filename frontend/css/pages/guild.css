@@ -1,0 +1,272 @@
+.guild-intro {
+  display: flex;
+  min-height: 245px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin: 0 0 26px;
+  border-radius: 5px;
+  padding: 28px;
+  background:
+    linear-gradient(90deg, #12100ef5 0%, #12100edb 50%, #12100e7a 100%),
+    url('../../assets/guild-tavern.jpg') center 48% / cover;
+  box-shadow: var(--shadow-raised);
+}
+.guild-intro h1 {
+  margin-block: 13px;
+}
+.guild-intro .button {
+  flex: 0 0 auto;
+  margin-bottom: 7px;
+}
+.guild-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 18px;
+  border-radius: 5px;
+  padding: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 19px var(--body);
+  white-space: nowrap;
+}
+.toolbar-title .muted {
+  font: 15px var(--body);
+}
+.filter-row {
+  display: flex;
+  gap: 12px;
+}
+.filter-select {
+  display: grid;
+  min-width: 140px;
+  gap: 5px;
+}
+.filter-select > span {
+  color: var(--gold);
+  font: 600 13px var(--body);
+  letter-spacing: 0.05em;
+}
+.filter-dropdown {
+  position: relative;
+}
+.filter-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 0;
+  border-radius: 5px;
+  padding: 8px 13px;
+  background: #12110f;
+  color: var(--ink);
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-control);
+}
+.filter-trigger:hover,
+.filter-trigger[aria-expanded='true'] {
+  background: var(--accent-red);
+  color: var(--accent-yellow);
+  box-shadow:
+    0 5px 12px #0007,
+    inset 0 1px 0 #ffffff18,
+    inset 0 -2px 4px #0005;
+}
+.filter-trigger:hover {
+  background: var(--accent-yellow);
+  color: #18100c;
+}
+.filter-trigger:hover .filter-caret {
+  border-color: var(--accent-red);
+}
+.filter-caret {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  transform: rotate(45deg) translateY(-2px);
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transition: transform 0.15s;
+}
+.filter-caret.open {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+.filter-options {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 5px;
+  padding: 5px;
+  background: #171513;
+  box-shadow:
+    0 14px 34px #0009,
+    inset 0 1px 0 #ffffff12;
+}
+.filter-option {
+  border-radius: 5px;
+  padding: 7px 9px;
+  color: var(--ink);
+  font: 500 15px var(--body);
+  cursor: pointer;
+}
+.filter-option:hover,
+.filter-option.active,
+.filter-option[aria-selected='true'] {
+  background: var(--accent-red);
+  color: var(--accent-yellow);
+}
+.filter-option:hover {
+  background: var(--accent-yellow);
+  color: #18100c;
+}
+.guild-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.session-card {
+  border-radius: 5px;
+  padding: 20px;
+  background: var(--surface);
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+  box-shadow: var(--shadow-raised);
+}
+.session-card:hover {
+  transform: translateY(-2px);
+  background: #2a1716;
+  box-shadow: var(--shadow-raised-hover);
+}
+.session-card:hover h3 {
+  color: var(--accent-yellow);
+}
+.session-card:hover .session-status {
+  background: var(--accent-red);
+  color: var(--accent-yellow);
+}
+.session-card-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.session-card h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font: 400 30px/1.1 var(--display);
+}
+.session-status {
+  border-radius: 5px;
+  padding: 3px 9px;
+  background: #3a1830;
+  color: #f08dbd;
+  font: 600 14px var(--body);
+  white-space: nowrap;
+  box-shadow: var(--shadow-control);
+}
+.session-desc {
+  margin: 12px 0;
+  color: #b8ad9d;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.session-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #d1c3ae;
+  font: 500 15px var(--body);
+}
+.session-details span {
+  border-radius: 5px;
+  padding: 4px 9px;
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-control);
+}
+.session-master {
+  color: var(--muted);
+  font: 500 15px var(--body);
+}
+.session-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+.session-card-bottom .button {
+  min-height: 42px;
+  padding: 7px 14px;
+  font-size: 15px;
+}
+.session-application-state {
+  color: var(--gold-bright);
+  font: 600 15px var(--body);
+}
+.session-applications {
+  display: grid;
+  gap: 8px;
+  margin-top: 17px;
+  border-radius: 5px;
+  padding: 13px;
+  background: #171411;
+  box-shadow: var(--shadow-control);
+}
+.session-applications h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--gold-bright);
+  font: 600 15px var(--body);
+}
+.session-applications h4 span,
+.session-applications p {
+  color: var(--muted);
+}
+.session-applications p {
+  margin: 0;
+  font-size: 14px;
+}
+.session-application {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: #211c16;
+  color: var(--ink);
+  font-size: 14px;
+}
+.session-application > strong {
+  color: var(--muted);
+  font-size: 13px;
+}
+.session-application-actions {
+  display: flex;
+  gap: 6px;
+}
+.guild-note {
+  margin-top: 22px;
+  color: var(--muted);
+  font: 17px var(--body);
+}

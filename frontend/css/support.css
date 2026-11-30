@@ -1,0 +1,91 @@
+.support-widget {
+  position: fixed;
+  z-index: 18;
+  right: 22px;
+  bottom: 20px;
+}
+.support-launcher {
+  display: flex;
+  min-height: 46px;
+  margin-left: auto;
+}
+.support-panel {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  display: grid;
+  width: min(390px, calc(100vw - 32px));
+  max-height: min(650px, calc(100vh - 105px));
+  overflow: auto;
+  gap: 12px;
+  border-radius: 5px;
+  padding: 18px;
+  background: #171411;
+  color: var(--ink);
+  box-shadow:
+    0 20px 60px #000c,
+    var(--shadow-raised);
+}
+.support-panel-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.support-panel-head .eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+}
+.support-panel-head h2 {
+  margin: 0;
+  color: var(--gold-bright);
+  font: 400 27px/1.1 var(--display);
+}
+.support-login-prompt p,
+.support-empty,
+.support-closed-note,
+.support-ticket-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.support-login-prompt {
+  display: grid;
+  gap: 12px;
+}
+.support-login-prompt .button,
+.support-new-form .button {
+  width: 100%;
+}
+.user-tickets {
+  max-height: 330px;
+}
+.support-new-button {
+  width: 100%;
+}
+.support-new-form {
+  display: grid;
+  gap: 11px;
+}
+.support-new-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--gold);
+  font: 600 14px var(--body);
+}
+.support-new-form input,
+.support-new-form textarea {
+  font-weight: 400;
+}
+.support-error {
+  margin: 0;
+  color: #f29a9a;
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .support-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+}

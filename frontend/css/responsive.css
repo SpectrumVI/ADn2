@@ -1,0 +1,300 @@
+@media (max-width: 860px) {
+  .shell,
+  .header-inner {
+    width: min(100% - 40px, 720px);
+  }
+  .header-inner {
+    gap: 18px;
+  }
+  .nav-links {
+    gap: 18px;
+  }
+  .featured-grid,
+  .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spell-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guild-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+  .filter-row {
+    width: 100%;
+  }
+  .filter-select {
+    flex: 1;
+  }
+  .directory-tools {
+    align-items: start;
+    flex-direction: column;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .directory-main {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .shell,
+  .header-inner {
+    width: calc(100% - 32px);
+  }
+  .site-header,
+  .header-inner {
+    min-height: 66px;
+  }
+  .header-inner {
+    position: relative;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 32px;
+  }
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: -16px;
+    left: -16px;
+    display: none;
+    margin: 0;
+    padding: 18px 24px 20px;
+    background: #0c0b0a;
+    box-shadow: 0 12px 18px #0008;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .header-login,
+  .profile-link,
+  .menu-toggle {
+    font-size: 15px;
+  }
+  .hero {
+    margin-top: 0;
+  }
+  .hero-inner {
+    width: 100%;
+    min-height: 570px;
+    align-items: stretch;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    padding: 38px 24px 42px;
+  }
+  .hero h1 {
+    max-width: 480px;
+    font-size: clamp(40px, 10vw, 56px);
+  }
+  .hero-lede {
+    max-width: 440px;
+    font-size: 18px;
+  }
+  .hero-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, #11100ff0 0%, #11100fdc 62%, #11100f7d 100%);
+  }
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 260px;
+    margin-top: 22px;
+  }
+  .hero-actions .button {
+    width: 100%;
+  }
+  .section {
+    padding-top: 54px;
+  }
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+  .section-heading h2 {
+    font-size: 34px;
+  }
+  .featured-grid,
+  .directory-grid,
+  .guild-grid,
+  .session-preview-grid,
+  .characters-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .spell-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .featured-card {
+    min-height: 0;
+  }
+  .session-teaser {
+    min-height: 0;
+  }
+  .sessions-preview {
+    padding-bottom: 52px;
+  }
+  .beginner-band {
+    margin-bottom: 52px;
+    padding: 22px;
+  }
+  .beginner-band h2 {
+    font-size: 34px;
+  }
+  .page-main {
+    padding-block: 50px 65px;
+  }
+  .page-intro {
+    margin-bottom: 29px;
+  }
+  .page-intro h1 {
+    font-size: clamp(50px, 13vw, 68px);
+  }
+  .directory-main {
+    margin-top: 16px;
+    padding-inline: 17px;
+    background-position: center;
+  }
+  .directory-tools {
+    gap: 13px;
+  }
+  .tabs {
+    gap: 5px;
+  }
+  .tab {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+  .results-meta {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .results-meta span:last-child {
+    text-align: right;
+  }
+  .guild-intro {
+    min-height: 280px;
+    align-items: start;
+    flex-direction: column;
+    justify-content: end;
+    padding: 22px;
+  }
+  .guild-intro .button {
+    width: 100%;
+  }
+  .admin-session-head,
+  .admin-session-actions {
+    align-items: start;
+    flex-direction: column;
+  }
+  .admin-application {
+    align-items: start;
+    flex-direction: column;
+  }
+  .support-thread-head {
+    flex-direction: column;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .filter-select:last-child {
+    grid-column: 1 / -1;
+  }
+  .session-card {
+    padding: 16px;
+  }
+  .session-card-top {
+    flex-direction: column;
+  }
+  .session-card-bottom {
+    align-items: start;
+    flex-direction: column;
+  }
+  .session-card-bottom .button {
+    width: 100%;
+  }
+  .session-application-state {
+    align-self: start;
+  }
+  .profile-main > .page-intro {
+    padding: 20px;
+  }
+  .profile-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .profile-avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .profile-name {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+  }
+  .profile-meta {
+    overflow-wrap: anywhere;
+  }
+  .profile-level {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .xp-track {
+    grid-column: 1 / -1;
+  }
+  .profile-block {
+    margin-top: 32px;
+  }
+  .profile-block-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .profile-block-heading h2 {
+    font-size: 31px;
+  }
+  .modal {
+    padding: 21px;
+  }
+  .modal-head h2 {
+    font-size: 29px;
+  }
+  .footer-inner {
+    padding-block: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
