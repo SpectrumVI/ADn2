@@ -557,7 +557,7 @@ async function route(req, res) {
       date: body.date,
       requiredLevel: body.requiredLevel || body.levelReq || '1-5',
       platform,
-      format: /discord|online/i.test(platform) ? 'online' : 'offline',
+      format: /discord|online|онлайн/i.test(platform) ? 'online' : 'offline',
       status: 'open',
       description: String(body.description).slice(0, 1200),
       slots: 4,
