@@ -196,12 +196,51 @@
 .article-copy {
   white-space: pre-wrap;
 }
-.modal pre {
-  overflow: auto;
-  padding-top: 12px;
+.article-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.article-stats > div {
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-control);
+}
+.article-stats dt {
+  color: var(--gold);
+  font: 600 14px var(--body);
+}
+.article-stats dd {
+  margin: 3px 0 0;
+  color: var(--ink);
+}
+.article-options {
+  margin-top: 18px;
+}
+.article-options h3 {
+  margin: 0 0 9px;
   color: var(--gold-bright);
-  font: 14px/1.5 var(--body);
-  white-space: pre-wrap;
+  font: 400 24px/1.2 var(--display);
+}
+.article-options ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-options li {
+  padding: 5px 10px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  box-shadow: var(--shadow-control);
+}
+.article-options > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: 14px/1.4 var(--body);
 }
 .toast {
   position: fixed;

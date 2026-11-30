@@ -298,3 +298,27 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 620px) {
+  .brand-mark {
+    width: 29px;
+    height: 29px;
+  }
+  .footer-contact {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: center;
+  }
+  .session-create-fields {
+    grid-template-columns: 1fr;
+  }
+  .session-description-field {
+    grid-column: auto;
+  }
+  .session-create-actions {
+    flex-direction: column-reverse;
+  }
+  .session-create-actions .button {
+    width: 100%;
+  }
+}

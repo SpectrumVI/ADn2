@@ -270,3 +270,46 @@
   color: var(--muted);
   font: 17px var(--body);
 }
+.session-create-main {
+  max-width: 900px;
+}
+.session-back {
+  display: inline-block;
+  margin-bottom: 22px;
+}
+.session-create-intro {
+  margin-bottom: 27px;
+}
+.session-create-form,
+.session-create-notice {
+  border-radius: 5px;
+  padding: clamp(20px, 4vw, 34px);
+  background:
+    linear-gradient(110deg, #171310ed, #171310d9),
+    url('../../assets/guild-tavern.jpg') center / cover;
+  box-shadow: var(--shadow-raised);
+}
+.session-create-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+}
+.session-description-field {
+  grid-column: 1 / -1;
+}
+.session-description-field textarea {
+  min-height: 150px;
+}
+.session-create-form input[readonly] {
+  color: var(--muted);
+}
+.session-create-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+.session-create-notice p {
+  margin: 0 0 16px;
+  color: var(--ink);
+}

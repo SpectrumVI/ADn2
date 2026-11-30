@@ -34,6 +34,12 @@ export default function SupportWidget({ user, openAuth }) {
   }, [open, user?.id, user?.role]);
 
   useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener('arcane:open-support', show);
+    return () => window.removeEventListener('arcane:open-support', show);
+  }, []);
+
+  useEffect(() => {
     if (!open || !user || ['admin', 'operator'].includes(user.role) || !ticket?.id)
       return undefined;
     let active = true;

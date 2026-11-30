@@ -16,12 +16,22 @@
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: var(--gold-bright);
   font: 38px/0.95 var(--editorial);
   white-space: nowrap;
 }
 .brand:hover {
-  color: var(--accent-red);
+  color: var(--gold-bright);
+}
+.brand-mark {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .nav-links {
   display: flex;
@@ -51,6 +61,17 @@
   text-decoration: underline;
   text-decoration-color: var(--wine-bright);
   text-underline-offset: 8px;
+}
+.nav-links .nav-create-session {
+  border-radius: 5px;
+  padding: 8px 11px;
+  background: var(--surface-soft);
+  color: var(--gold-bright);
+  box-shadow: var(--shadow-control);
+}
+.nav-links .nav-create-session:hover {
+  background: var(--accent-red);
+  color: var(--accent-yellow);
 }
 .header-actions {
   display: flex;
@@ -101,6 +122,34 @@
 }
 .footer-links a {
   font-size: 15px;
+}
+.footer-contact {
+  display: grid;
+  width: min(660px, 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 16px;
+  text-align: left;
+}
+.footer-contact p:not(.eyebrow) {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.footer-contact .eyebrow {
+  margin: 0;
+}
+.footer-support-link {
+  border: 0;
+  margin: 7px 0 0;
+  padding: 0;
+  background: transparent;
+  color: var(--gold-bright);
+  font: 600 15px var(--body);
+  cursor: pointer;
+}
+.footer-support-link:hover {
+  color: var(--accent-red);
 }
 .app-startup {
   display: grid;

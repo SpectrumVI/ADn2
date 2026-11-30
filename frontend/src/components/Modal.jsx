@@ -1,4 +1,5 @@
 import React from 'react';
+import { getDirectoryOptions } from '../lib/directoryDetails.js';
 
 export default function Modal({
   modal,
@@ -169,13 +170,7 @@ export default function Modal({
         </form>
       </>
     );
-  if (modal.type === 'article')
-    content = (
-      <>
-        <p className="article-copy">{modal.article?.fullText || modal.article?.shortDescription}</p>
-        {modal.article?.stats && <pre>{JSON.stringify(modal.article.stats, null, 2)}</pre>}
-      </>
-    );
+  if (modal.type === 'article') content = <ArticleContent article={modal.article} />;
   return (
     <div
       className={'modal-backdrop modal-backdrop-' + modal.type}
@@ -192,6 +187,45 @@ export default function Modal({
         </div>
         {content}
       </section>
+    </div>
+  );
+}
+
+const statLabels = {
+  speed: 'Скорость',
+  senses: 'Чувства',
+  darkvision: 'Тёмное зрение',
+  size: 'Размер',
+  languages: 'Языки',
+};
+
+function ArticleContent({ article }) {
+  const options = getDirectoryOptions(article);
+  const stats = Object.entries(article?.stats || {});
+  return (
+    <div className="article-content">
+      <p className="article-copy">{article?.fullText || article?.shortDescription}</p>
+      {stats.length > 0 && (
+        <dl className="article-stats">
+          {stats.map(([key, value]) => (
+            <div key={key}>
+              <dt>{statLabels[key] || key}</dt>
+              <dd>{key === 'speed' && value === '30 футов' ? '30 футов (около 9 м)' : value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {options && (
+        <section className="article-options">
+          <h3>{options.title}</h3>
+          <ul>
+            {options.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p>{options.note}</p>
+        </section>
+      )}
     </div>
   );
 }

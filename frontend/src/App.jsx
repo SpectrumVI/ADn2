@@ -8,6 +8,8 @@ import Admin from './pages/Admin.jsx';
 import Modal from './components/Modal.jsx';
 import SupportWidget from './components/SupportWidget.jsx';
 import NotFound from './components/NotFound.jsx';
+import SessionCreate from './pages/SessionCreate.jsx';
+import brandLogo from '../assets/provided/logo-map.png';
 
 const getRoute = () => location.hash.replace(/^#\/?/, '') || 'home';
 
@@ -174,7 +176,7 @@ function App() {
     }
   };
   const saveForm =
-    (url, message, update, transform = (data) => data) =>
+    (url, message, update, transform = (data) => data, afterSave) =>
     async (event) => {
       event.preventDefault();
       try {
@@ -182,6 +184,7 @@ function App() {
         const result = await api(url, { method: 'POST', body: JSON.stringify(data) });
         await update?.(result);
         setModal(null);
+        afterSave?.(result);
         setToast(message);
       } catch (error) {
         setToast(error.message);
@@ -201,6 +204,9 @@ function App() {
     'Сессия опубликована.',
     async () => setSessions(await api('/sessions')),
     ({ requiredLevel, ...data }) => ({ ...data, levelReq: requiredLevel }),
+    () => {
+      location.hash = '#/guild';
+    },
   );
   const saveCharacter = saveForm('/users/me/characters', 'Герой добавлен в профиль.', (hero) =>
     setCharacters((items) => [...items, hero]),
@@ -220,7 +226,10 @@ function App() {
       setToast(e.message);
     }
   };
-  const createSession = () => setModal({ type: 'session' });
+  const createSession = () => {
+    setModal(null);
+    location.hash = '#/session/new';
+  };
   const createCharacter = () => setModal({ type: 'character' });
   const createNote = () => setModal({ type: 'note' });
 
@@ -228,8 +237,9 @@ function App() {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="#/home">
-            ArcaneDice
+          <a className="brand" href="#/home" aria-label="ArcaneDice — на главную">
+            <img className="brand-mark" src={brandLogo} alt="" />
+            <span>ArcaneDice</span>
           </a>
           <nav className="nav-links" aria-label="Основная навигация">
             <a className={route === 'home' ? 'active' : ''} href="#/home">
@@ -241,6 +251,11 @@ function App() {
             <a className={route === 'guild' ? 'active' : ''} href="#/guild">
               Гильдия
             </a>
+            {user?.role === 'master' && (
+              <a className="nav-create-session" href="#/session/new">
+                Создать сессию
+              </a>
+            )}
             {['admin', 'operator'].includes(user?.role) && (
               <a className={route === 'admin' ? 'active' : ''} href="#/admin">
                 Панель оператора
@@ -322,6 +337,14 @@ function App() {
             userId={user?.id}
           />
         )}
+        {route === 'session/new' && (
+          <SessionCreate
+            user={user}
+            saveSession={saveSession}
+            openAuth={openAuth}
+            onCancel={() => (location.hash = '#/guild')}
+          />
+        )}
         {route === 'admin' && <Admin user={user} openAuth={openAuth} setToast={setToast} />}
         {route === 'profile' && (
           <Profile
@@ -335,12 +358,15 @@ function App() {
             createNote={createNote}
           />
         )}
-        {!['home', 'directory', 'guild', 'profile', 'admin'].includes(route) && <NotFound />}
+        {!['home', 'directory', 'guild', 'session/new', 'profile', 'admin'].includes(route) && (
+          <NotFound />
+        )}
       </main>
       <footer className="site-footer">
         <div className="footer-inner shell">
-          <a className="brand" href="#/home">
-            ArcaneDice
+          <a className="brand" href="#/home" aria-label="ArcaneDice — на главную">
+            <img className="brand-mark" src={brandLogo} alt="" />
+            <span>ArcaneDice</span>
           </a>
           <div className="footer-copy">
             © {new Date().getFullYear()} ArcaneDice. Истории создаём вместе.
@@ -348,6 +374,29 @@ function App() {
           <div className="footer-links">
             <a href="#/directory">Справочник</a>
             <a href="#/guild">Гильдия</a>
+          </div>
+          <div className="footer-contact">
+            <section>
+              <p className="eyebrow">ПАРТНЁРАМ</p>
+              <p>Предложения о совместных проектах принимаем через службу поддержки.</p>
+            </section>
+            <section>
+              <p className="eyebrow">СВЯЗЬ</p>
+              <p>Оставьте обращение оператору через чат поддержки.</p>
+              <p>Почтовый адрес команды пока не указан.</p>
+              <button
+                className="footer-support-link"
+                onClick={() =>
+                  ['admin', 'operator'].includes(user?.role)
+                    ? (location.hash = '#/admin')
+                    : window.dispatchEvent(new Event('arcane:open-support'))
+                }
+              >
+                {['admin', 'operator'].includes(user?.role)
+                  ? 'Панель оператора'
+                  : 'Открыть поддержку'}
+              </button>
+            </section>
           </div>
         </div>
       </footer>
